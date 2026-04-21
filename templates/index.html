@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnPredict</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+        nav { background: white; padding: 14px 32px; display: flex; align-items: center; border-bottom: 1px solid #eee; }
+        .logo { font-size: 18px; font-weight: bold; color: #378ADD; margin-right: auto; }
+        nav a { text-decoration: none; color: #555; margin-left: 20px; font-size: 14px; }
+        nav a:hover { color: #378ADD; }
+        .btn { background: #378ADD; color: white; padding: 8px 18px; border-radius: 8px; }
+        .hero { text-align: center; padding: 80px 20px 60px; background: white; margin: 20px; border-radius: 12px; }
+        .tag { background: #E6F1FB; color: #0C447C; padding: 4px 14px; border-radius: 20px; font-size: 12px; display: inline-block; margin-bottom: 16px; }
+        h1 { font-size: 28px; font-weight: 500; margin-bottom: 12px; max-width: 500px; margin-left: auto; margin-right: auto; line-height: 1.4; }
+        .sub { color: #777; font-size: 14px; max-width: 440px; margin: 0 auto 28px; line-height: 1.7; }
+        .hero-btns { display: flex; gap: 12px; justify-content: center; }
+        .btn-outline { border: 1px solid #ccc; background: white; color: #333; padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 14px; }
+        .btn-primary { background: #378ADD; color: white; padding: 8px 18px; border-radius: 8px; text-decoration: none; font-size: 14px; }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px; }
+        .stat { background: #f0f0f0; border-radius: 10px; padding: 16px; text-align: center; }
+        .stat-val { font-size: 24px; font-weight: 500; }
+        .stat-lbl { font-size: 12px; color: #777; margin-top: 4px; }
+        .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px; }
+        .feat { background: white; border: 1px solid #eee; border-radius: 12px; padding: 18px; }
+        .feat-icon { font-size: 24px; margin-bottom: 10px; }
+        .feat h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+        .feat p { font-size: 12px; color: #777; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">● LearnPredict</div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/quiz">Assessment</a>
+        <a href="/about">About</a>
+        <a href="/quiz" class="btn" style="color:white; margin-left:20px;">Get Started</a>
+    </nav>
+
+    <div class="hero">
+        <div class="tag">Powered by Hybrid Deep Learning</div>
+        <h1>Discover and close your skill gaps before they hold you back</h1>
+        <p class="sub">A predictive analytics platform that analyzes your academic performance and delivers personalized learning recommendations.</p>
+        <div class="hero-btns">
+            <a href="/quiz" class="btn-primary">Start Assessment</a>
+            <a href="/dashboard" class="btn-outline">View Dashboard</a>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat"><div class="stat-val">30</div><div class="stat-lbl">Students surveyed</div></div>
+        <div class="stat"><div class="stat-val">6</div><div class="stat-lbl">Skill domains tracked</div></div>
+        <div class="stat"><div class="stat-val">87%</div><div class="stat-lbl">Want early alerts</div></div>
+    </div>
+
+    <div class="features">
+        <div class="feat"><div class="feat-icon">📊</div><h3>Skill gap reports</h3><p>AI-generated reports identifying where your skills fall short based on your academic data.</p></div>
+        <div class="feat"><div class="feat-icon">🎯</div><h3>Personalized recommendations</h3><p>Tailored learning resources matched to your specific gap areas.</p></div>
+        <div class="feat"><div class="feat-icon">🔔</div><h3>Early warning alerts</h3><p>Automated notifications when you are at risk of underperforming.</p></div>
+        <div class="feat"><div class="feat-icon">📈</div><h3>Progress tracking</h3><p>Monitor your skill development over time through an interactive dashboard.</p></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - LearnPredict</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        nav { background: #1F3864; padding: 14px 32px; display: flex; align-items: center; border-bottom: 1px solid #eee; }
+        .logo { font-size: 18px; font-weight: bold; color: white; margin-right: auto; }
+        .nav-role { font-size: 12px; background: #378ADD; color: white; padding: 4px 12px; border-radius: 20px; margin-left: 16px; }
+        nav a { text-decoration: none; color: #ccc; margin-left: 20px; font-size: 14px; }
+        nav a:hover { color: white; }
+        .btn-red { background: #E24B4A; color: white !important; padding: 8px 18px; border-radius: 8px; }
+        .page { padding: 24px; }
+        .page-title { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+        .page-sub { font-size: 13px; color: #777; margin-bottom: 20px; }
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+        .stat { background: white; border-radius: 10px; padding: 16px; border: 1px solid #eee; }
+        .stat-val { font-size: 28px; font-weight: 500; }
+        .stat-lbl { font-size: 12px; color: #999; margin-top: 4px; }
+        .stat-high { border-left: 4px solid #E24B4A; }
+        .stat-mod { border-left: 4px solid #EF9F27; }
+        .stat-low { border-left: 4px solid #639922; }
+        .stat-total { border-left: 4px solid #378ADD; }
+        .card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+        .card h3 { font-size: 13px; color: #999; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th { text-align: left; padding: 10px 12px; background: #f5f5f5; color: #777; font-weight: 500; font-size: 12px; }
+        td { padding: 12px; border-bottom: 1px solid #f0f0f0; color: #333; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fafafa; }
+        .risk-high { background: #FCEBEB; color: #A32D2D; padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .risk-moderate { background: #FAEEDA; color: #854F0B; padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .risk-low { background: #EAF3DE; color: #3B6D11; padding: 3px 10px; border-radius: 20px; font-size: 11px; }
+        .gap-tag { display: inline-block; background: #f0f0f0; color: #555; font-size: 11px; padding: 2px 8px; border-radius: 20px; margin: 2px; }
+        .empty { text-align: center; padding: 40px; color: #999; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">● LearnPredict</div>
+        <span class="nav-role">Admin</span>
+        <a href="/admin">Dashboard</a>
+        <a href="/logout" class="btn-red" style="margin-left:20px;">Logout</a>
+    </nav>
+
+    <div class="page">
+        <div class="page-title">Admin Dashboard</div>
+        <div class="page-sub">Overview of all students and skill gap reports</div>
+
+        <div class="stats">
+            <div class="stat stat-total">
+                <div class="stat-val">{{ total_students }}</div>
+                <div class="stat-lbl">Total students</div>
+            </div>
+            <div class="stat stat-high">
+                <div class="stat-val">{{ high_risk }}</div>
+                <div class="stat-lbl">High risk</div>
+            </div>
+            <div class="stat stat-mod">
+                <div class="stat-val">{{ moderate_risk }}</div>
+                <div class="stat-lbl">Moderate risk</div>
+            </div>
+            <div class="stat stat-low">
+                <div class="stat-val">{{ low_risk }}</div>
+                <div class="stat-lbl">Low risk</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>All students & reports</h3>
+            {% if students %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Risk Level</th>
+                        <th>Identified Gaps</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    <tr>
+                        <td>{{ s.name }}</td>
+                        <td>{{ s.email }}</td>
+                        <td>
+                            {% if s.risk_level == 'High' %}
+                                <span class="risk-high">High</span>
+                            {% elif s.risk_level == 'Moderate' %}
+                                <span class="risk-moderate">Moderate</span>
+                            {% elif s.risk_level == 'Low' %}
+                                <span class="risk-low">Low</span>
+                            {% else %}
+                                <span style="color:#999;">No report</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if s.gaps %}
+                                {% if 'Problem Solving' in s.gaps %}<span class="gap-tag">Problem Solving</span>{% endif %}
+                                {% if 'Technical Skills' in s.gaps %}<span class="gap-tag">Technical Skills</span>{% endif %}
+                                {% if 'Critical Thinking' in s.gaps %}<span class="gap-tag">Critical Thinking</span>{% endif %}
+                                {% if 'Time Management' in s.gaps %}<span class="gap-tag">Time Management</span>{% endif %}
+                                {% if 'Communication' in s.gaps %}<span class="gap-tag">Communication</span>{% endif %}
+                            {% else %}
+                                <span style="color:#999;">—</span>
+                            {% endif %}
+                        </td>
+                        <td style="color:#999;">{{ s.created_at if s.created_at else '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty">No students registered yet.</div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

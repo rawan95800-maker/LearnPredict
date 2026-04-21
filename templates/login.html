@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LearnPredict</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 36px; width: 100%; max-width: 400px; }
+        .logo { font-size: 20px; font-weight: bold; color: #378ADD; text-align: center; margin-bottom: 8px; }
+        .sub { font-size: 13px; color: #999; text-align: center; margin-bottom: 28px; }
+        label { font-size: 13px; color: #555; display: block; margin-bottom: 6px; }
+        input { width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; margin-bottom: 16px; outline: none; }
+        input:focus { border-color: #378ADD; }
+        .btn { width: 100%; background: #378ADD; color: white; border: none; padding: 11px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+        .btn:hover { background: #2a6fb5; }
+        .error { background: #FCEBEB; color: #A32D2D; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+        .link { text-align: center; font-size: 13px; color: #999; margin-top: 20px; }
+        .link a { color: #378ADD; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">● LearnPredict</div>
+        <div class="sub">Log in to your account</div>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="your@email.com" required>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="••••••••" required>
+            <button class="btn" type="submit">Log in</button>
+        </form>
+
+        <div class="link">
+            Don't have an account? <a href="/register">Register</a>
+        </div>
+    </div>
+</body>
+</html>

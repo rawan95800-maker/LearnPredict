@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assessment - LearnPredict</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; }
+        nav { background: white; padding: 14px 32px; display: flex; align-items: center; border-bottom: 1px solid #eee; }
+        .logo { font-size: 18px; font-weight: bold; color: #378ADD; margin-right: auto; }
+        nav a { text-decoration: none; color: #555; margin-left: 20px; font-size: 14px; }
+        .page { padding: 40px 20px; max-width: 600px; margin: 0 auto; }
+        .card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 28px; }
+        .card h2 { font-size: 18px; margin-bottom: 24px; }
+        .q { margin-bottom: 20px; }
+        .q p { font-size: 14px; font-weight: 500; margin-bottom: 10px; }
+        .q label { display: block; padding: 10px 14px; border: 1px solid #eee; border-radius: 8px; margin-bottom: 6px; font-size: 13px; cursor: pointer; }
+        .q label:hover { background: #f5f5f5; }
+        .btn { width: 100%; background: #378ADD; color: white; border: none; padding: 12px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">● LearnPredict</div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/quiz">Assessment</a>
+        <a href="/about">About</a>
+        <a href="/logout" style="background:#E24B4A;color:white;padding:8px 18px;border-radius:8px;">Logout</a>
+    </nav>
+    <div class="page">
+        <div class="card">
+            <h2>Skill Gap Assessment</h2>
+            <form method="POST" action="/quiz">
+                <div class="q">
+                    <p>1. What is your current academic year?</p>
+                    <label><input type="radio" name="q1" value="1" required> First year</label>
+                    <label><input type="radio" name="q1" value="2"> Second year</label>
+                    <label><input type="radio" name="q1" value="3"> Third year</label>
+                    <label><input type="radio" name="q1" value="4"> Fourth year</label>
+                </div>
+                <div class="q">
+                    <p>2. What is your major?</p>
+                    <label><input type="radio" name="q6" value="Computer Science" required> Computer Science</label>
+                    <label><input type="radio" name="q6" value="Engineering"> Engineering</label>
+                    <label><input type="radio" name="q6" value="Business"> Business</label>
+                    <label><input type="radio" name="q6" value="Other"> Other</label>
+                    </div>
+                <div class="q">
+                    <p>3. Do your assessments reflect your actual skills?</p>
+                    <label><input type="radio" name="q2" value="1" required> Not at all</label>
+                    <label><input type="radio" name="q2" value="2"> Slightly</label>
+                    <label><input type="radio" name="q2" value="3"> Moderately</label>
+                    <label><input type="radio" name="q2" value="4"> Very well</label>
+                </div>
+                <div class="q">
+                    <p>4. How often do you struggle with real-world job requirements?</p>
+                    <label><input type="radio" name="q3" value="4" required> Never</label>
+                    <label><input type="radio" name="q3" value="3"> Sometimes</label>
+                    <label><input type="radio" name="q3" value="2"> Often</label>
+                    <label><input type="radio" name="q3" value="1"> Always</label>
+                </div>
+                <div class="q">
+                    <p>5. How confident are you in your time management skills?</p>
+                    <label><input type="radio" name="q4" value="1" required> Not confident</label>
+                    <label><input type="radio" name="q4" value="2"> Slightly confident</label>
+                    <label><input type="radio" name="q4" value="3"> Moderately confident</label>
+                    <label><input type="radio" name="q4" value="4"> Very confident</label>
+                </div>
+                <div class="q">
+                    <p>6. How confident are you in your communication skills?</p>
+                    <label><input type="radio" name="q5" value="1" required> Not confident</label>
+                    <label><input type="radio" name="q5" value="2"> Slightly confident</label>
+                    <label><input type="radio" name="q5" value="3"> Moderately confident</label>
+                    <label><input type="radio" name="q5" value="4"> Very confident</label>
+                </div>
+                <button class="btn" type="submit">Submit Assessment</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

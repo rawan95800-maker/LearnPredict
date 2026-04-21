@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LearnPredict</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+        nav { background: white; padding: 14px 32px; display: flex; align-items: center; border-bottom: 1px solid #eee; }
+        .logo { font-size: 18px; font-weight: bold; color: #378ADD; margin-right: auto; }
+        nav a { text-decoration: none; color: #555; margin-left: 20px; font-size: 14px; }
+        .btn-red { background: #E24B4A; color: white !important; padding: 8px 18px; border-radius: 8px; }
+        .page { padding: 24px; }
+        .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+        .page-title { font-size: 18px; font-weight: 500; }
+        .page-sub { font-size: 13px; color: #777; margin-top: 4px; }
+        .risk-badge { padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; }
+        .risk-high { background: #FCEBEB; color: #A32D2D; }
+        .risk-moderate { background: #FAEEDA; color: #854F0B; }
+        .risk-low { background: #EAF3DE; color: #3B6D11; }
+        .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+        .card { background: white; border: 1px solid #eee; border-radius: 12px; padding: 18px; }
+        .card h3 { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 14px; }
+        .skill-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+        .skill-name { font-size: 12px; width: 130px; flex-shrink: 0; }
+        .bar-bg { flex: 1; height: 6px; background: #f0f0f0; border-radius: 3px; overflow: hidden; }
+        .bar { height: 100%; border-radius: 3px; }
+        .bar-red { background: #E24B4A; }
+        .bar-amber { background: #EF9F27; }
+        .bar-green { background: #639922; }
+        .skill-pct { font-size: 11px; color: #999; width: 30px; text-align: right; }
+        .alert-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        .alert-item:last-child { border-bottom: none; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+        .dot-red { background: #E24B4A; }
+        .dot-amber { background: #EF9F27; }
+        .gap-tag { display: inline-block; background: #FCEBEB; color: #A32D2D; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin: 3px; }
+        .rec-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+        .rec-row:last-child { border-bottom: none; }
+        .rec-icon { width: 32px; height: 32px; background: #E6F1FB; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+        .tag-priority { margin-left: auto; background: #FCEBEB; color: #A32D2D; font-size: 11px; padding: 3px 8px; border-radius: 20px; }
+        .tag-suggested { margin-left: auto; background: #FAEEDA; color: #854F0B; font-size: 11px; padding: 3px 8px; border-radius: 20px; }
+        .no-data { text-align: center; padding: 40px; color: #999; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">● LearnPredict</div>
+        <a href="/">Home</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/quiz">Assessment</a>
+        <a href="/about">About</a>
+        <a href="/logout" class="btn-red" style="margin-left:20px;">Logout</a>
+    </nav>
+
+    <div class="page">
+        <div class="page-header">
+            <div>
+                <div class="page-title">Student dashboard</div>
+                <div class="page-sub">{{ user_name }} — {{ session.get('major', 'Computer Science') }} · {{ session.get('level', '') }}</div>
+            </div>
+            {% if report %}
+            <span class="risk-badge risk-{{ report['risk_level']|lower }}">
+                Risk: {{ report['risk_level'] }}
+            </span>
+            {% endif %}
+        </div>
+
+        {% if report %}
+        <div class="grid2">
+            <div class="card">
+                <h3>Skill gap analysis</h3>
+
+                <div class="skill-row">
+                    <span class="skill-name">Problem Solving</span>
+                    <div class="bar-bg"><div class="bar {% if 'Problem Solving' in report['gaps'] %}bar-red{% else %}bar-green{% endif %}" style="width:{% if 'Problem Solving' in report['gaps'] %}40%{% else %}80%{% endif %}"></div></div>
+                    <span class="skill-pct">{% if 'Problem Solving' in report['gaps'] %}40%{% else %}80%{% endif %}</span>
+                </div>
+
+                <div class="skill-row">
+                    <span class="skill-name">Technical Skills</span>
+                    <div class="bar-bg"><div class="bar {% if 'Technical Skills' in report['gaps'] %}bar-red{% else %}bar-green{% endif %}" style="width:{% if 'Technical Skills' in report['gaps'] %}35%{% else %}75%{% endif %}"></div></div>
+                    <span class="skill-pct">{% if 'Technical Skills' in report['gaps'] %}35%{% else %}75%{% endif %}</span>
+                </div>
+
+                <div class="skill-row">
+                    <span class="skill-name">Critical Thinking</span>
+                    <div class="bar-bg"><div class="bar {% if 'Critical Thinking' in report['gaps'] %}bar-amber{% else %}bar-green{% endif %}" style="width:{% if 'Critical Thinking' in report['gaps'] %}50%{% else %}78%{% endif %}"></div></div>
+                    <span class="skill-pct">{% if 'Critical Thinking' in report['gaps'] %}50%{% else %}78%{% endif %}</span>
+                </div>
+
+                <div class="skill-row">
+                    <span class="skill-name">Time Management</span>
+                    <div class="bar-bg"><div class="bar {% if 'Time Management' in report['gaps'] %}bar-red{% else %}bar-green{% endif %}" style="width:{% if 'Time Management' in report['gaps'] %}30%{% else %}72%{% endif %}"></div></div>
+                    <span class="skill-pct">{% if 'Time Management' in report['gaps'] %}30%{% else %}72%{% endif %}</span>
+                </div>
+
+                <div class="skill-row">
+                    <span class="skill-name">Communication</span>
+                    <div class="bar-bg"><div class="bar {% if 'Communication' in report['gaps'] %}bar-amber{% else %}bar-green{% endif %}" style="width:{% if 'Communication' in report['gaps'] %}45%{% else %}85%{% endif %}"></div></div>
+                    <span class="skill-pct">{% if 'Communication' in report['gaps'] %}45%{% else %}85%{% endif %}</span>
+                </div>
+
+                <div style="margin-top:14px;">
+                    <div style="font-size:12px;color:#999;margin-bottom:6px;">IDENTIFIED GAPS</div>
+                    {% if 'Problem Solving' in report['gaps'] %}<span class="gap-tag">Problem Solving</span>{% endif %}
+                    {% if 'Technical Skills' in report['gaps'] %}<span class="gap-tag">Technical Skills</span>{% endif %}
+                    {% if 'Critical Thinking' in report['gaps'] %}<span class="gap-tag">Critical Thinking</span>{% endif %}
+                    {% if 'Time Management' in report['gaps'] %}<span class="gap-tag">Time Management</span>{% endif %}
+                    {% if 'Communication' in report['gaps'] %}<span class="gap-tag">Communication</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Alerts & notifications</h3>
+                {% if notifs %}
+                    {% for n in notifs %}
+                    <div class="alert-item">
+                        <div class="dot {% if 'High' in n['message'] %}dot-red{% else %}dot-amber{% endif %}"></div>
+                        <div>
+                            <div style="font-size:13px;">{{ n['message'] }}</div>
+                            <div style="font-size:11px;color:#999;">{{ n['created_at'] }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div style="font-size:13px;color:#999;padding:20px 0;">No alerts at this time.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Personalized recommendations</h3>
+            {% if 'Problem Solving' in report['gaps'] %}
+            <div class="rec-row">
+                <div class="rec-icon">🐍</div>
+                <div><div style="font-size:13px;font-weight:500;">Advanced Python Problem Solving</div><div style="font-size:11px;color:#999;">Coursera · 8 hours</div></div>
+                <span class="tag-priority">Priority</span>
+            </div>
+            {% endif %}
+            {% if 'Time Management' in report['gaps'] %}
+            <div class="rec-row">
+                <div class="rec-icon">⏱</div>
+                <div><div style="font-size:13px;font-weight:500;">Time Management for Students</div><div style="font-size:11px;color:#999;">YouTube · 45 min</div></div>
+                <span class="tag-priority">Priority</span>
+            </div>
+            {% endif %}
+            {% if 'Technical Skills' in report['gaps'] %}
+            <div class="rec-row">
+                <div class="rec-icon">💻</div>
+                <div><div style="font-size:13px;font-weight:500;">Technical Skills Bootcamp</div><div style="font-size:11px;color:#999;">edX · 10 hours</div></div>
+                <span class="tag-suggested">Suggested</span>
+            </div>
+            {% endif %}
+            {% if 'Critical Thinking' in report['gaps'] %}
+            <div class="rec-row">
+                <div class="rec-icon">🧠</div>
+                <div><div style="font-size:13px;font-weight:500;">Critical Thinking Fundamentals</div><div style="font-size:11px;color:#999;">edX · 6 hours</div></div>
+                <span class="tag-suggested">Suggested</span>
+            </div>
+            {% endif %}
+            {% if not report['gaps'] or report['gaps'] == '[]' %}
+            <div style="font-size:13px;color:#639922;padding:10px 0;">No skill gaps detected. Keep up the great work!</div>
+            {% endif %}
+        </div>
+
+        {% else %}
+        <div class="no-data">
+            <div style="font-size:40px;margin-bottom:12px;">📋</div>
+            <div style="font-size:16px;font-weight:500;margin-bottom:8px;">No assessment yet</div>
+            <div style="margin-bottom:20px;">Complete the assessment to see your skill gap report.</div>
+            <a href="/quiz" style="background:#378ADD;color:white;padding:10px 24px;border-radius:8px;text-decoration:none;font-size:14px;">Start Assessment</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
